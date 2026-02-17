@@ -1,0 +1,208 @@
+:root {
+    /* Color Palette: Healing & Warmth */
+    --bg-color: #FFF8F0;         /* オフホワイト/ベージュ */
+    --card-bg: #FFFFFF;          /* 白 */
+    --primary-color: #FFAB91;    /* サーモンピンク */
+    --primary-dark: #E64A19;     /* 濃いオレンジ（アクセント） */
+    --secondary-color: #B2DFDB;  /* 淡い青緑（バランス） */
+    --text-main: #4E4E4E;        /* 濃いグレー（黒より柔らかく） */
+    --text-sub: #757575;         /* 薄いグレー */
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --radius: 16px;
+    --font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px; /* スマホ最適化 */
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    position: relative;
+}
+
+/* Header */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0 20px;
+}
+
+.user-stats {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--primary-dark);
+    display: flex;
+    gap: 10px;
+}
+
+.mode-indicator {
+    background-color: var(--card-bg);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Character Area */
+.character-area {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeIn 1s ease-out;
+}
+
+.avatar-circle {
+    width: 80px;
+    height: 80px;
+    background-color: var(--secondary-color);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    box-shadow: var(--shadow);
+}
+
+.dialogue-box {
+    background-color: var(--card-bg);
+    padding: 15px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.dialogue-box::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0 10px 10px;
+    border-style: solid;
+    border-color: transparent transparent var(--card-bg) transparent;
+}
+
+/* Interaction Area */
+.interaction-area {
+    margin-bottom: 20px;
+    animation: slideUp 0.8s ease-out;
+}
+
+.question-title {
+    font-size: 1rem;
+    color: var(--text-sub);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+#question-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option-btn {
+    background-color: var(--card-bg);
+    border: 2px solid transparent;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 1rem;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    text-align: left;
+}
+
+.option-btn:active, .option-btn:hover {
+    border-color: var(--primary-color);
+    transform: scale(0.98);
+}
+
+/* Result Area */
+.hidden {
+    display: none !important;
+}
+
+.result-area {
+    animation: fadeIn 0.5s ease-in;
+}
+
+.feedback-card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: var(--radius);
+    border-left: 5px solid var(--primary-color);
+    box-shadow: var(--shadow);
+}
+
+.feedback-card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.brain-score {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #ddd;
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+}
+
+.primary-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+footer {
+    margin-top: auto;
+    text-align: center;
+    color: #aaa;
+    padding: 20px 0;
+    font-size: 0.7rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

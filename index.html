@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind-Guardian</title>
+    <meta name="description" content="次世代リーダーのためのメンタル・リスク管理バディ">
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFF8F0">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-container">
+        <header class="status-bar">
+            <div class="user-stats">
+                <span id="streak-badge">🌱 連続 0日</span>
+                <span id="user-title">ビギナー</span>
+            </div>
+            <div class="mode-indicator" id="mode-display">
+                </div>
+        </header>
+
+        <main id="main-content">
+            <section class="character-area">
+                <div class="avatar-circle" id="avatar-visual">
+                    <span id="avatar-emoji">😐</span>
+                </div>
+                <div class="dialogue-box">
+                    <p id="character-message">読み込み中...</p>
+                </div>
+            </section>
+
+            <section class="interaction-area" id="interaction-area">
+                <h2 class="question-title">今日の問い</h2>
+                <p id="question-text">心をスキャンしています...</p>
+                
+                <div class="options-container" id="options-container">
+                    </div>
+            </section>
+
+            <section class="result-area hidden" id="result-area">
+                <div class="feedback-card">
+                    <h3>フィードバック</h3>
+                    <p id="feedback-text"></p>
+                    <div class="brain-score">
+                        <span>本日の脳内防御力:</span>
+                        <strong id="defense-score">--</strong>
+                    </div>
+                    <button id="reload-btn" class="primary-btn">明日もスキャンする</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <small>&copy; Mind-Guardian Project</small>
+        </footer>
+    </div>
+
+    <script src="script.js" defer></script>
+    <script>
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW registered:', reg))
+                    .catch(err => console.log('SW failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>
